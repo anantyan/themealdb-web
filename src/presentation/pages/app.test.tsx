@@ -1,4 +1,4 @@
-import { ApiKeyModal } from "@/presentation/components/ApiKeyModal";
+import { resolveMealDbKey } from "@/infrastructure/api/themealdb.api";
 import { MealDetailPage } from "@/presentation/pages/MealDetailPage";
 import { SavedPage } from "@/presentation/pages/SavedPage";
 import { useMealStore } from "@/presentation/stores/meal.store";
@@ -84,7 +84,6 @@ describe("themealdb-web UI components", () => {
         },
       ],
       checkedIngredients: {},
-      customApiKey: "",
     });
   });
 
@@ -100,14 +99,9 @@ describe("themealdb-web UI components", () => {
     expect(screen.getByText("Baked Salmon with Fennel")).toBeInTheDocument();
   });
 
-  it("allows resetting TheMealDB API Key back to default '1' in ApiKeyModal", () => {
-    useMealStore.setState({ customApiKey: "9973533" });
-    wrap(<ApiKeyModal open={true} onClose={vi.fn()} />);
-
-    expect(screen.getByLabelText(/TheMealDB API Key \(Opsional\)/i)).toHaveValue("9973533");
-    fireEvent.click(screen.getByRole("button", { name: /Reset ke Default/i }));
-    expect(useMealStore.getState().customApiKey).toBe("");
-    expect(screen.getByText(/Direset ke Public Key/i)).toBeInTheDocument();
+  it("resolves default free key '1' or explicit build-time key cleanly", () => {
+    expect(resolveMealDbKey()).toBe("1");
+    expect(resolveMealDbKey("  9973533  ")).toBe("9973533");
   });
 
   it("renders MealDetailPage without infinite selector loop when no ingredients are checked", () => {

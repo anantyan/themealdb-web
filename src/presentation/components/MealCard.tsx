@@ -16,11 +16,11 @@ export function MealCard({ meal, index = 0 }: MealCardProps) {
   return (
     <m.article
       layout
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, delay: Math.min(index * 0.03, 0.24) }}
-      whileHover={{ y: -4 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--meal-border)] bg-[var(--meal-surface)] transition-shadow hover:shadow-[0_14px_32px_-18px_rgba(19,33,26,0.22)]"
+      transition={{ duration: 0.22, delay: Math.min(index * 0.025, 0.2) }}
+      whileHover={{ y: -3 }}
+      className="fluent-card group relative flex flex-col overflow-hidden rounded-xl"
     >
       <Link to="/meal/$mealId" params={{ mealId: meal.id }} className="block overflow-hidden">
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--meal-subtle)]">
@@ -37,23 +37,23 @@ export function MealCard({ meal, index = 0 }: MealCardProps) {
         type="button"
         onClick={() => toggleBookmark(meal)}
         aria-label={isSaved ? `Hapus ${meal.name} dari favorit` : `Simpan ${meal.name}`}
-        className={`absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-transform active:scale-90 ${
+        className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-lg border backdrop-blur-md transition-transform active:scale-90 ${
           isSaved
-            ? "border-[var(--meal-accent)] bg-[var(--meal-accent)] text-white"
-            : "border-white/40 bg-black/45 text-white hover:bg-black/65"
+            ? "border-[var(--meal-accent)] bg-[var(--meal-accent)] text-white shadow-sm"
+            : "border-white/40 bg-black/50 text-white hover:bg-black/70"
         }`}
       >
-        <BookmarkSimple size={16} weight={isSaved ? "fill" : "regular"} />
+        <BookmarkSimple size={15} weight={isSaved ? "fill" : "regular"} />
       </button>
 
-      <div className="flex flex-1 flex-col justify-between gap-2 p-4">
+      <div className="flex flex-1 flex-col justify-between gap-2.5 p-4">
         <Link to="/meal/$mealId" params={{ mealId: meal.id }} className="block">
           <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[var(--meal-ink)] transition-colors group-hover:text-[var(--meal-accent)]">
             {meal.name}
           </h3>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-medium text-[var(--meal-muted)]">
+        <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-medium text-[var(--meal-muted)]">
           {meal.category && (
             <span className="rounded-md bg-[var(--meal-forest-soft)] px-2 py-0.5 text-[var(--meal-forest)]">
               {meal.category}

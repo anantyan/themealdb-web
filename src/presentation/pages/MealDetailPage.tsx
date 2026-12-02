@@ -74,12 +74,12 @@ export function MealDetailPage() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="space-y-10"
+      className="space-y-8"
     >
       <div>
         <Link
           to="/"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--meal-border)] bg-[var(--meal-surface)] px-3.5 text-xs font-semibold text-[var(--meal-muted)] hover:text-[var(--meal-ink)]"
+          className="fluent-control inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-[var(--meal-muted)] hover:text-[var(--meal-ink)]"
         >
           <ArrowLeft size={14} />
           <span>Back to Explore</span>
@@ -87,8 +87,8 @@ export function MealDetailPage() {
       </div>
 
       {/* Hero Split */}
-      <section className="grid grid-cols-1 gap-7 lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="overflow-hidden rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)]">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="fluent-card overflow-hidden rounded-xl">
           <img
             src={meal.thumb}
             alt={meal.name}
@@ -96,17 +96,17 @@ export function MealDetailPage() {
           />
         </div>
 
-        <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-6">
+        <div className="fluent-card flex flex-col justify-between gap-5 rounded-xl p-5 sm:p-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
               {meal.category && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--meal-forest-soft)] px-3 py-1 text-[var(--meal-forest)]">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--meal-forest-soft)] px-2.5 py-1 text-[var(--meal-forest)]">
                   <Tag size={13} />
                   {meal.category}
                 </span>
               )}
               {meal.area && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--meal-subtle)] px-3 py-1 text-[var(--meal-muted)]">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--meal-subtle)] px-2.5 py-1 text-[var(--meal-muted)]">
                   <GlobeHemisphereWest size={13} />
                   {meal.area}
                 </span>
@@ -114,7 +114,7 @@ export function MealDetailPage() {
               {meal.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[var(--meal-border)] px-2.5 py-0.5 text-[11px] text-[var(--meal-muted)]"
+                  className="rounded-md border border-[var(--meal-border)] px-2.5 py-0.5 text-[11px] text-[var(--meal-muted)]"
                 >
                   #{tag}
                 </span>
@@ -123,7 +123,7 @@ export function MealDetailPage() {
 
             <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{meal.name}</h1>
 
-            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[var(--meal-subtle)] p-4 text-xs sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 rounded-lg bg-[var(--meal-subtle)] p-4 text-xs sm:grid-cols-3">
               <div>
                 <span className="text-[var(--meal-muted)]">Ingredients</span>
                 <p className="font-mono-num mt-0.5 text-base font-bold">
@@ -147,10 +147,10 @@ export function MealDetailPage() {
             <button
               type="button"
               onClick={() => toggleBookmark(meal)}
-              className={`flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+              className={`flex h-10 items-center gap-2 rounded-lg px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
                 isSaved
-                  ? "bg-[var(--meal-accent)] text-white"
-                  : "border border-[var(--meal-border)] bg-[var(--meal-bg)] text-[var(--meal-ink)] hover:border-[var(--meal-accent)]"
+                  ? "bg-[var(--meal-accent)] text-white shadow-sm"
+                  : "fluent-control text-[var(--meal-ink)] hover:border-[var(--meal-accent)]"
               }`}
             >
               <BookmarkSimple size={15} weight={isSaved ? "fill" : "regular"} />
@@ -162,7 +162,7 @@ export function MealDetailPage() {
                 href={meal.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-10 items-center gap-1.5 rounded-xl border border-[var(--meal-border)] bg-[var(--meal-bg)] px-4 text-xs font-semibold text-[var(--meal-ink)] hover:bg-[var(--meal-subtle)]"
+                className="fluent-control flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold text-[var(--meal-ink)] hover:bg-[var(--meal-subtle)]"
               >
                 <ArrowSquareOut size={15} />
                 <span>Original Source</span>
@@ -173,9 +173,9 @@ export function MealDetailPage() {
       </section>
 
       {/* Ingredients Checklist + Cooking Steps */}
-      <section className="grid grid-cols-1 gap-7 lg:grid-cols-[0.85fr_1.15fr]">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Interactive Ingredients Checklist */}
-        <div className="rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-5 sm:p-6">
+        <div className="fluent-card rounded-xl p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--meal-border)] pb-3">
             <h2 className="flex items-center gap-2 text-base font-bold">
               <ListChecks size={18} className="text-[var(--meal-forest)]" />
@@ -200,7 +200,7 @@ export function MealDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleIngredientCheck(meal.id, item.name)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition-all active:scale-[0.99] ${
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-all active:scale-[0.99] ${
                       checked
                         ? "border-[var(--meal-forest)]/35 bg-[var(--meal-forest-soft)]/70 text-[var(--meal-muted)] line-through"
                         : "border-[var(--meal-border)] bg-[var(--meal-bg)] text-[var(--meal-ink)] hover:border-[var(--meal-forest)]/40"
@@ -230,14 +230,14 @@ export function MealDetailPage() {
 
         {/* Instructions + YouTube Trailer Facade */}
         <div className="space-y-6">
-          <div className="rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-5 sm:p-6">
+          <div className="fluent-card rounded-xl p-5 sm:p-6">
             <h2 className="mb-4 border-b border-[var(--meal-border)] pb-3 text-base font-bold">
               Preparation Method
             </h2>
             <ol className="space-y-4">
               {meal.steps.map((step, idx) => (
                 <li key={`${meal.id}-step-${idx + 1}`} className="flex gap-3.5 text-sm">
-                  <span className="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--meal-forest-soft)] text-xs font-bold text-[var(--meal-forest)]">
+                  <span className="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--meal-forest-soft)] text-xs font-bold text-[var(--meal-forest)]">
                     {idx + 1}
                   </span>
                   <p className="pt-0.5 leading-relaxed text-[var(--meal-ink)]">{step}</p>
@@ -247,14 +247,14 @@ export function MealDetailPage() {
           </div>
 
           {meal.youtubeId && (
-            <div className="overflow-hidden rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-5">
+            <div className="fluent-card overflow-hidden rounded-xl p-5">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-bold">Video Guide</h2>
                 <span className="text-[11px] text-[var(--meal-muted)]">YouTube NoCookie</span>
               </div>
 
               {playVideo ? (
-                <div className="aspect-video overflow-hidden rounded-2xl bg-black">
+                <div className="aspect-video overflow-hidden rounded-lg bg-black">
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${meal.youtubeId}?autoplay=1`}
                     title={`${meal.name} cooking video`}
@@ -267,7 +267,7 @@ export function MealDetailPage() {
                 <button
                   type="button"
                   onClick={() => setPlayVideo(true)}
-                  className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-black"
+                  className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-black"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${meal.youtubeId}/hqdefault.jpg`}
@@ -287,7 +287,7 @@ export function MealDetailPage() {
       {relatedMeals.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-base font-bold">More {meal.category ?? "Similar"} Recipes</h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-4">
             {relatedMeals.map((item, idx) => (
               <MealCard key={item.id} meal={item} index={idx} />
             ))}

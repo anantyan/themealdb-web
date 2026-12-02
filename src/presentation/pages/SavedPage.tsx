@@ -44,14 +44,14 @@ export function SavedPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter saved..."
-                  className="h-9 rounded-xl border border-[var(--meal-border)] bg-[var(--meal-surface)] pr-3 pl-8 text-xs focus:border-[var(--meal-forest)] focus:outline-none"
+                  className="fluent-control h-9 rounded-lg pr-3 pl-8 text-xs focus:border-[var(--meal-forest)] focus:outline-none"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={clearBookmarks}
-                className="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--meal-accent)]/30 bg-[var(--meal-accent)]/10 px-3 text-xs font-semibold text-[var(--meal-accent)] hover:bg-[var(--meal-accent)]/15"
+                className="flex h-9 items-center gap-1.5 rounded-lg border border-[var(--meal-accent)]/30 bg-[var(--meal-accent)]/10 px-3 text-xs font-semibold text-[var(--meal-accent)] hover:bg-[var(--meal-accent)]/15"
               >
                 <Trash size={14} />
                 <span>Clear All</span>
@@ -62,8 +62,8 @@ export function SavedPage() {
       </div>
 
       {bookmarks.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] px-6 py-16 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--meal-forest-soft)] text-[var(--meal-forest)]">
+        <div className="fluent-card flex flex-col items-center justify-center rounded-xl px-6 py-16 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--meal-forest-soft)] text-[var(--meal-forest)]">
             <BookmarkSimple size={24} weight="duotone" />
           </div>
           <h2 className="mt-4 text-base font-bold">Cookbook Anda masih kosong</h2>
@@ -73,18 +73,18 @@ export function SavedPage() {
           </p>
           <Link
             to="/"
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--meal-accent)] px-5 text-xs font-bold text-white hover:bg-[var(--meal-accent-hover)]"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--meal-accent)] px-5 text-xs font-bold text-white hover:bg-[var(--meal-accent-hover)]"
           >
             <Compass size={15} />
             <span>Jelajahi Resep</span>
           </Link>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-10 text-center text-xs text-[var(--meal-muted)]">
+        <div className="fluent-card rounded-xl p-10 text-center text-xs text-[var(--meal-muted)]">
           Tidak ada resep tersimpan yang cocok dengan pencarian Anda.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {filtered.map((meal, index) => (
             <MealCard key={meal.id} meal={meal} index={index} />
           ))}

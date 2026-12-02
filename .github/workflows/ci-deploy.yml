@@ -36,6 +36,7 @@ jobs:
       - name: Run typecheck, lint, unit tests and production build
         env:
           VITE_BASE_PATH: /themealdb-web/
+          VITE_MEALDB_API_KEY: ${{ secrets.VITE_MEALDB_API_KEY }}
         run: |
           npm run typecheck
           npm run check

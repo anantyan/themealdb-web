@@ -75,9 +75,9 @@ export function HomePage() {
   return (
     <div className="space-y-8">
       {/* Compact Asymmetric Split Hero (< 1 viewport) */}
-      <section className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-5 sm:p-7 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="fluent-card grid grid-cols-1 items-center gap-6 rounded-xl p-5 sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:p-7">
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--meal-forest-soft)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--meal-forest)]">
+          <div className="inline-flex items-center gap-1.5 rounded-md bg-[var(--meal-forest-soft)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--meal-forest)]">
             <Sparkle size={13} weight="fill" />
             <span>Global Home Kitchen Atlas</span>
           </div>
@@ -104,7 +104,7 @@ export function HomePage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari resep... (e.g. Rendang, Pasta, Salmon)"
-                className="h-11 w-full rounded-xl border border-[var(--meal-border)] bg-[var(--meal-bg)] pr-9 pl-10 text-sm text-[var(--meal-ink)] placeholder:text-[var(--meal-muted)]/75 focus:border-[var(--meal-forest)] focus:outline-none"
+                className="fluent-control h-10 w-full rounded-lg pr-9 pl-10 text-sm text-[var(--meal-ink)] placeholder:text-[var(--meal-muted)]/75 focus:border-[var(--meal-forest)] focus:outline-none"
               />
               {searchInput && (
                 <button
@@ -125,7 +125,7 @@ export function HomePage() {
               type="button"
               onClick={() => void randomQuery.refetch()}
               disabled={randomQuery.isFetching}
-              className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--meal-accent)] px-5 text-xs font-bold text-white transition-transform active:scale-[0.98] hover:bg-[var(--meal-accent-hover)] disabled:opacity-60"
+              className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--meal-accent)] px-5 text-xs font-bold text-white shadow-sm transition-transform active:scale-[0.98] hover:bg-[var(--meal-accent-hover)] disabled:opacity-60"
             >
               <Shuffle size={15} weight="bold" />
               <span>Surprise Me</span>
@@ -134,7 +134,7 @@ export function HomePage() {
         </div>
 
         {/* Chef's Random Pick Spotlight */}
-        <div className="relative min-h-[230px] overflow-hidden rounded-2xl border border-[var(--meal-border)] bg-[var(--meal-subtle)]">
+        <div className="relative min-h-[230px] overflow-hidden rounded-xl border border-[var(--meal-border)] bg-[var(--meal-subtle)]">
           <AnimatePresence mode="wait">
             {featured ? (
               <m.div
@@ -163,7 +163,7 @@ export function HomePage() {
                   <Link
                     to="/meal/$mealId"
                     params={{ mealId: featured.id }}
-                    className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 text-xs font-bold text-[var(--meal-ink)] transition-transform active:scale-95 hover:bg-[var(--meal-subtle)]"
+                    className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-xs font-bold text-[var(--meal-ink)] shadow-sm transition-transform active:scale-95 hover:bg-[var(--meal-subtle)]"
                   >
                     <span>Cook</span>
                     <ArrowRight size={14} weight="bold" />
@@ -178,12 +178,12 @@ export function HomePage() {
       </section>
 
       {/* Filter Controls: Animated Category Pills + Area Selector + A-Z Index */}
-      <section className="space-y-3">
+      <section className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label="Meal categories"
-            className="flex flex-1 items-center gap-1.5 overflow-x-auto pb-1"
+            className="flex flex-1 items-center gap-1 overflow-x-auto pb-1"
           >
             {categories.map((cat) => {
               const active =
@@ -198,7 +198,7 @@ export function HomePage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectCategory(cat.name)}
-                  className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`relative shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active ? "text-white" : "text-[var(--meal-muted)] hover:text-[var(--meal-ink)]"
                   }`}
                 >
@@ -206,7 +206,7 @@ export function HomePage() {
                     <m.span
                       layoutId="active-category-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[var(--meal-forest)]"
+                      className="absolute inset-0 rounded-lg bg-[var(--meal-forest)]"
                     />
                   )}
                   <span className="relative z-10">{cat.name}</span>
@@ -220,7 +220,7 @@ export function HomePage() {
               aria-label="Filter by world cuisine"
               value={selectedArea ?? ""}
               onChange={(e) => handleSelectArea(e.target.value)}
-              className="h-9 rounded-xl border border-[var(--meal-border)] bg-[var(--meal-surface)] px-3 text-xs font-semibold text-[var(--meal-ink)] focus:border-[var(--meal-forest)] focus:outline-none"
+              className="fluent-control h-9 rounded-lg px-3 text-xs font-semibold text-[var(--meal-ink)] focus:border-[var(--meal-forest)] focus:outline-none"
             >
               <option value="">All Cuisines (By Category)</option>
               {areas.map((area) => (
@@ -244,10 +244,10 @@ export function HomePage() {
                 key={letter}
                 type="button"
                 onClick={() => handleSelectLetter(letter)}
-                className={`font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold transition-colors ${
+                className={`font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold transition-colors ${
                   active
                     ? "bg-[var(--meal-accent)] text-white"
-                    : "bg-[var(--meal-surface)] text-[var(--meal-muted)] hover:bg-[var(--meal-subtle)] hover:text-[var(--meal-ink)]"
+                    : "border border-[var(--meal-border)] bg-[var(--meal-surface)] text-[var(--meal-muted)] hover:bg-[var(--meal-subtle)] hover:text-[var(--meal-ink)]"
                 }`}
               >
                 {letter}
@@ -258,7 +258,7 @@ export function HomePage() {
       </section>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between border-b border-[var(--meal-border)] pb-2.5">
+      <div className="flex items-center justify-between border-b border-[var(--meal-border)] pb-3">
         <h2 className="text-base font-bold tracking-tight">{activeFilterLabel}</h2>
         <span className="font-mono-num text-xs text-[var(--meal-muted)]">
           {mealsQuery.isLoading ? "Loading..." : `${meals.length} recipes`}
@@ -267,11 +267,11 @@ export function HomePage() {
 
       {/* Recipes Grid / Skeleton / Empty State */}
       {mealsQuery.isLoading ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {SKELETON_KEYS.map((key) => (
             <div
               key={key}
-              className="overflow-hidden rounded-2xl border border-[var(--meal-border)] bg-[var(--meal-surface)]"
+              className="overflow-hidden rounded-xl border border-[var(--meal-border)] bg-[var(--meal-surface)]"
             >
               <div className="aspect-[4/3] animate-pulse bg-[var(--meal-subtle)]" />
               <div className="space-y-2 p-4">
@@ -282,18 +282,18 @@ export function HomePage() {
           ))}
         </div>
       ) : mealsQuery.isError ? (
-        <div className="rounded-2xl border border-[var(--meal-accent)]/30 bg-[var(--meal-accent)]/10 p-6 text-center text-sm text-[var(--meal-accent)]">
+        <div className="rounded-xl border border-[var(--meal-accent)]/30 bg-[var(--meal-accent)]/10 p-6 text-center text-sm text-[var(--meal-accent)]">
           Gagal memuat data dari TheMealDB. Periksa koneksi internet atau konfigurasi API key Anda.
         </div>
       ) : meals.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--meal-border)] bg-[var(--meal-surface)] p-10 text-center">
+        <div className="fluent-card rounded-xl p-10 text-center">
           <p className="text-sm font-semibold">Tidak ada resep yang cocok.</p>
           <p className="mt-1 text-xs text-[var(--meal-muted)]">
             Coba kata kunci lain atau pilih kategori hidangan di atas.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {meals.map((meal, index) => (
             <MealCard key={meal.id} meal={meal} index={index} />
           ))}

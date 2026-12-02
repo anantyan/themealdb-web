@@ -6,13 +6,14 @@ import {
   toMealDetail,
   toMealSummary,
 } from "@/domain/entities/meal.entity";
-import { useMealStore } from "@/presentation/stores/meal.store";
 
 const THEMEALDB_ORIGIN = "https://www.themealdb.com/api/json/v1";
 
 export function resolveMealDbKey(explicitKey?: string): string {
-  const candidate = (explicitKey ?? useMealStore.getState().customApiKey).trim();
-  return candidate.length > 0 ? candidate : "1";
+  const fromArg = explicitKey?.trim();
+  if (fromArg) return fromArg;
+  const fromEnv = (import.meta.env.VITE_MEALDB_API_KEY ?? "").trim();
+  return fromEnv.length > 0 ? fromEnv : "1";
 }
 
 async function fetchJson<T>(path: string, signal?: AbortSignal, explicitKey?: string): Promise<T> {

@@ -8,29 +8,25 @@ import {
   lookupMealById,
   searchMealsByName,
 } from "@/infrastructure/api/themealdb.api";
-import { useMealStore } from "@/presentation/stores/meal.store";
 import { useQuery } from "@tanstack/react-query";
 
 export function useCategoriesQuery() {
-  const apiKey = useMealStore((s) => s.customApiKey);
   return useQuery({
-    queryKey: ["mealdb", "categories", apiKey],
+    queryKey: ["mealdb", "categories"],
     queryFn: ({ signal }) => fetchCategories(signal),
   });
 }
 
 export function useAreasQuery() {
-  const apiKey = useMealStore((s) => s.customApiKey);
   return useQuery({
-    queryKey: ["mealdb", "areas", apiKey],
+    queryKey: ["mealdb", "areas"],
     queryFn: ({ signal }) => fetchAreas(signal),
   });
 }
 
 export function useRandomMealQuery() {
-  const apiKey = useMealStore((s) => s.customApiKey);
   return useQuery({
-    queryKey: ["mealdb", "random", apiKey],
+    queryKey: ["mealdb", "random"],
     queryFn: ({ signal }) => fetchRandomMeal(signal),
     staleTime: 0,
   });
@@ -42,9 +38,8 @@ export function useExploreMealsQuery(params: {
   category: string;
   area: string | null;
 }) {
-  const apiKey = useMealStore((s) => s.customApiKey);
   return useQuery({
-    queryKey: ["mealdb", "explore", params, apiKey],
+    queryKey: ["mealdb", "explore", params],
     queryFn: ({ signal }) => {
       const trimmed = params.search.trim();
       if (trimmed.length > 0) {
@@ -62,9 +57,8 @@ export function useExploreMealsQuery(params: {
 }
 
 export function useMealDetailQuery(mealId: string) {
-  const apiKey = useMealStore((s) => s.customApiKey);
   return useQuery({
-    queryKey: ["mealdb", "detail", mealId, apiKey],
+    queryKey: ["mealdb", "detail", mealId],
     queryFn: ({ signal }) => lookupMealById(mealId, signal),
     enabled: mealId.trim().length > 0,
   });

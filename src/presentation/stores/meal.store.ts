@@ -5,13 +5,11 @@ import { persist } from "zustand/middleware";
 interface MealStoreState {
   bookmarks: MealSummary[];
   checkedIngredients: Record<string, string[]>;
-  customApiKey: string;
   toggleBookmark: (meal: MealSummary) => void;
   removeBookmark: (id: string) => void;
   clearBookmarks: () => void;
   toggleIngredientCheck: (mealId: string, ingredientName: string) => void;
   clearCheckedIngredients: (mealId: string) => void;
-  setCustomApiKey: (key: string) => void;
 }
 
 export const useMealStore = create<MealStoreState>()(
@@ -19,7 +17,6 @@ export const useMealStore = create<MealStoreState>()(
     (set) => ({
       bookmarks: [],
       checkedIngredients: {},
-      customApiKey: "",
       toggleBookmark: (meal) =>
         set((state) => {
           const exists = state.bookmarks.some((b) => b.id === meal.id);
@@ -53,14 +50,12 @@ export const useMealStore = create<MealStoreState>()(
           delete copy[mealId];
           return { checkedIngredients: copy };
         }),
-      setCustomApiKey: (customApiKey) => set({ customApiKey: customApiKey.trim() }),
     }),
     {
       name: "pantrycraft-mealdb-v1",
       partialize: (state) => ({
         bookmarks: state.bookmarks,
         checkedIngredients: state.checkedIngredients,
-        customApiKey: state.customApiKey,
       }),
     },
   ),

@@ -6,7 +6,6 @@ describe("useMealStore persistence state", () => {
     useMealStore.setState({
       bookmarks: [],
       checkedIngredients: {},
-      customApiKey: "",
     });
   });
 
@@ -29,14 +28,11 @@ describe("useMealStore persistence state", () => {
     expect(useMealStore.getState().bookmarks).toEqual([]);
   });
 
-  it("tracks ingredient preparation checkboxes and custom API keys", () => {
+  it("tracks ingredient preparation checkboxes accurately", () => {
     useMealStore.getState().toggleIngredientCheck("52772", "Soy Sauce");
     expect(useMealStore.getState().checkedIngredients["52772"]).toEqual(["Soy Sauce"]);
 
     useMealStore.getState().toggleIngredientCheck("52772", "Soy Sauce");
     expect(useMealStore.getState().checkedIngredients["52772"]).toEqual([]);
-
-    useMealStore.getState().setCustomApiKey("  9973533  ");
-    expect(useMealStore.getState().customApiKey).toBe("9973533");
   });
 });
