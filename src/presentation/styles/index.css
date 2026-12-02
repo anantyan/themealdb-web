@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/geist-mono";
+
+:root {
+  --meal-bg: #fbfbf9;
+  --meal-surface: #ffffff;
+  --meal-subtle: #f1f4f0;
+  --meal-border: #dfe5df;
+  --meal-ink: #13211a;
+  --meal-muted: #506358;
+  --meal-accent: #c93b2b;
+  --meal-accent-hover: #ad2f21;
+  --meal-accent-fg: #ffffff;
+  --meal-forest: #1f4d36;
+  --meal-forest-soft: #e6efe9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--meal-bg);
+  color: var(--meal-ink);
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+dialog {
+  margin: 0;
+}
