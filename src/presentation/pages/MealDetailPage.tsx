@@ -15,6 +15,8 @@ import { Link, useParams } from "@tanstack/react-router";
 import { m } from "motion/react";
 import { useState } from "react";
 
+const EMPTY_CHECKED: string[] = [];
+
 export function MealDetailPage() {
   const { mealId } = useParams({ from: "/meal/$mealId" });
   const detailQuery = useMealDetailQuery(mealId);
@@ -22,7 +24,7 @@ export function MealDetailPage() {
 
   const isSaved = useMealStore((s) => s.bookmarks.some((b) => b.id === mealId));
   const toggleBookmark = useMealStore((s) => s.toggleBookmark);
-  const checkedList = useMealStore((s) => s.checkedIngredients[mealId] ?? []);
+  const checkedList = useMealStore((s) => s.checkedIngredients[mealId] ?? EMPTY_CHECKED);
   const toggleIngredientCheck = useMealStore((s) => s.toggleIngredientCheck);
   const clearCheckedIngredients = useMealStore((s) => s.clearCheckedIngredients);
 
